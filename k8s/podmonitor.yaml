@@ -1,0 +1,11 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+name: frontend
+namespace: frontend
+spec:
+selector:
+matchLabels:
+app: frontend
+podMetricsEndpoints:- port: metrics
+path: /metrics
