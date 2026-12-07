@@ -1,5 +1,5 @@
 pipeline {
-  agent { label 'love-shubham' }
+  agent 
   environment {
     NS = 'frontend'
   }
