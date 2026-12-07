@@ -1,9 +1,8 @@
 pipeline {
-agent any
-environment {
-NS = 'frontend'
-}
-Page 8 of 16
+  agent any
+  environment {
+    NS = 'frontend'
+  }
   stages {
     stage('Checkout') {
       steps { checkout scm }
@@ -15,8 +14,7 @@ Page 8 of 16
       steps {
         sh '''
           kubectl apply -f k8s/namespace.yaml
-          kubectl -n $NS create configmap frontend-html --from
-file=index.html=app/index.html --dry-run=client -o yaml | kubectl apply -f 
+          kubectl -n $NS create configmap frontend-html --from-file=index.html=app/index.html --dry-run=client -o yaml | kubectl apply -f -
           kubectl apply -f k8s/
           kubectl -n $NS rollout restart deployment/frontend
         '''

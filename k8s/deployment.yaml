@@ -26,7 +26,6 @@ spec:
               path: /
               port: 80
             initialDelaySeconds: 3
-Page 6 of 16
           resources:
             requests: {cpu: 20m, memory: 32Mi}
             limits: {memory: 128Mi}
